@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#274c40"><title>Entomologia P2 — Reforço das 10 alternativas erradas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5ee;color:#1c3029;font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:850px;margin:auto;padding:24px 14px 72px}
+header{border-bottom:2px solid #274c40;padding-bottom:15px}
+h1{font:600 clamp(29px,6vw,48px)/1.13 Georgia,serif;margin:0 0 8px}h2{font:600 clamp(19px,4vw,26px)/1.28 Georgia,serif;margin:12px 0}
+p{margin:6px 0}small,.muted{color:#496054;font-size:12px}
+nav{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:16px 0}
+button,label.choice{cursor:pointer;border:1px solid #a4b2a6;border-radius:7px;background:#fff;padding:9px 10px;color:inherit;font:inherit}
+nav button{padding:5px 0;min-height:37px;font-size:13px;font-weight:750}
+nav [aria-current=true],button.primary{background:#265642;color:#fff}
+nav button.complete:not([aria-current=true]){background:#dbeadf;border-color:#b3d6be;color:#215a3f}
+article{background:#fff;padding:clamp(14px,4vw,30px);border:1px solid #c6d0c3;border-radius:14px}
+.meta{font-size:12px;color:#496054}
+fieldset{margin:15px 0 0;border:0;border-top:1px solid #d3dacf;padding:12px 0 0;min-width:0}
+legend{font-weight:600;padding:0 8px 0 0;font-size:14.5px;line-height:1.4}
+.choices{display:flex;gap:8px;margin:5px 0 0}
+.choice{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px;font-weight:700;min-height:42px}
+.choice:has(:checked){background:#dcecdf;border-color:#477957}
+footer{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}footer button{flex:1}
+button:disabled{opacity:.4;cursor:default}.feedback{border-left:3px solid #9aa67e;padding:8px 12px;background:#f1f4ec;margin:8px 0;font-size:13px}
+.feedback:empty{display:none}
+.note{padding:10px;background:#e9f0e8;border:1px solid #cbd9cd;border-radius:9px;margin:15px 0;font-size:13px}
+.progress-track{height:7px;background:#dee8dc;border-radius:100px;overflow:hidden;margin:7px 0 10px}.progress-fill{background:#478567;width:0;height:100%;transition:width .1s}
+#summary{font-weight:600}button:focus-visible,input:focus-visible{outline:3px solid #c47d16}
+input{accent-color:#295c42;width:17px;height:17px}
+#results[hidden],#quiz[hidden],.feedback[hidden]{display:none}
+.score{font:700 32px Georgia,serif;color:#24533e;margin:8px 0}
+.result-card{background:#fff;border:1px solid #cbd8cb;border-radius:12px;padding:17px;margin:14px 0}
+.result-card button{width:100%;margin-top:8px}
+textarea{font:13px/1.4 system-ui,-apple-system,sans-serif;width:100%;min-height:120px;border:1px solid #b8c6b8;border-radius:8px;padding:10px;resize:vertical}
+@media(min-width:650px){.choice{flex:0 1 180px}}
+</style></head><body>
+<main><header><h1>Entomologia P2 · Revisão dos erros</h1><p>10 questões inéditas · 50 afirmações · Refazer os conceitos em que você errou.</p><small>Foco: gânglios torácicos, íons Na⁺/K⁺, ocelos laterais, audição, órgão de Johnston e respostas aos estímulos.</small></header>
+<div class="note"><strong>Instruções:</strong> cada questão tem cinco afirmações (A–E). Marque <strong>V</strong> ou <strong>F</strong> em cada uma. Aqui, D e E são afirmações normais, não significam “todas” e “nenhuma”. Não há campos de justificativa. As respostas só serão corrigidas quando você finalizar. Fontes: anotações do PDF de 49 páginas (p. 37–39) e Gallo (2002), p. 161–163 e 200–204. O progresso fica salvo neste navegador.</div>
+<section id="quiz">
+<nav id="navigation" aria-label="Navegação entre questões"></nav>
+<small id="progress"></small><div class="progress-track"><div id="fill" class="progress-fill"></div></div>
+<article><small class="meta" id="meta"></small><h2 id="question" tabindex="-1"></h2><div id="statements"></div></article>
+<footer><button id="prev">Anterior</button><button id="next" class="primary">Próxima</button><button id="finish" class="primary">Finalizar e corrigir</button></footer><p id="status" class="muted" role="status"></p>
+</section>
+<section id="results" hidden><div class="result-card"><h2>Resultado do simulado</h2><div class="score" id="score"></div><p id="metrics"></p><button id="review" class="primary">Revisar questões e explicações</button><button id="copy">Copiar minhas respostas para o ChatGPT</button><button id="reset">Refazer o simulado</button><p class="muted" id="copystatus"></p></div><div id="resultList"></div></section>
+</main>
+<script>
+(function(){
+const Q=[{"t":"Gânglios torácicos","src":"Anotações de Entomologia P2 (49 páginas), p. 37–38","s":"Um inseto precisa coordenar os movimentos dos apêndices do tórax. Julgue as afirmações:","o":[["Uma lesão nos gânglios torácicos pode prejudicar a coordenação do movimento das pernas.",1,"Os gânglios torácicos participam dos circuitos que coordenam as pernas."],["Os gânglios torácicos localizam-se no abdome e regulam exclusivamente a atividade do intestino.",0,"Esses gânglios ficam no tórax e participam do controle de apêndices torácicos."],["A coordenação do movimento das asas também pode envolver gânglios torácicos.",1,"As anotações associam os gânglios torácicos ao movimento das asas."],["A função dos gânglios torácicos se restringe à percepção de sabores pelas antenas.",0,"Eles têm funções motoras importantes, incluindo a locomoção."],["Todas as contrações musculares das pernas são coordenadas exclusivamente por gânglios abdominais.",0,"Os gânglios torácicos participam diretamente da coordenação das pernas."]]},{"t":"Distribuição de Na⁺ e K⁺","src":"Anotações de Entomologia P2 (49 páginas), p. 38","s":"Antes da chegada de um estímulo, um neurônio mantém diferenças de concentração iônica. Julgue:","o":[["O potássio (K⁺) encontra-se, em geral, mais concentrado no interior do neurônio.",1,"As anotações registram maior concentração intracelular de K⁺ no repouso."],["O sódio (Na⁺) normalmente apresenta maior concentração no meio extracelular.",1,"O gradiente de Na⁺ é predominantemente extracelular."],["No repouso, as concentrações de Na⁺ e K⁺ são obrigatoriamente iguais nos dois lados da membrana.",0,"O potencial de repouso depende da distribuição desigual de íons."],["A distribuição desigual de íons está relacionada ao potencial elétrico de repouso.",1,"Os gradientes iônicos contribuem para a diferença de potencial da membrana."],["O potássio não participa dos fenômenos elétricos da membrana neuronal.",0,"O K⁺ participa da repolarização e do potencial de repouso."]]},{"t":"Início da despolarização","src":"Anotações de Entomologia P2 (49 páginas), p. 38–39","s":"Um estímulo atinge intensidade suficiente para desencadear o impulso elétrico. Analise:","o":[["Esse estímulo pode desencadear a abertura de canais de Na⁺ na membrana.",1,"As anotações relacionam o estímulo à abertura de canais de sódio."],["A fase ascendente da despolarização depende principalmente da saída de Na⁺ do neurônio.",0,"A despolarização é associada principalmente à entrada de Na⁺."],["A entrada de sódio favorece a alteração do potencial de membrana durante a despolarização.",1,"O influxo de Na⁺ contribui para modificar a carga elétrica da membrana."],["Bloquear canais de Na⁺ sempre facilita a condução normal de novos impulsos.",0,"O bloqueio pode dificultar ou impedir a propagação do impulso."],["Os canais de Na⁺ só podem abrir depois de terminada toda a repolarização.",0,"Sua abertura está ligada ao início da despolarização."]]},{"t":"Movimento de íons e potencial elétrico","src":"Anotações de Entomologia P2 (49 páginas), p. 38–39","s":"Durante um potencial de ação, íons atravessam a membrana do neurônio. Julgue:","o":[["A passagem de íons pela membrana pode alterar a diferença de potencial entre interior e exterior.",1,"O movimento de cargas modifica o potencial elétrico da membrana."],["Mesmo com entrada e saída de íons, o potencial da membrana permanece obrigatoriamente inalterado.",0,"Na condução nervosa, a movimentação iônica altera esse potencial."],["A saída de K⁺ contribui para o processo de repolarização.",1,"O efluxo de potássio favorece o retorno ao potencial negativo."],["Na despolarização e na repolarização, o sentido principal dos movimentos de Na⁺ e K⁺ é sempre idêntico.",0,"A despolarização envolve entrada de Na⁺; a repolarização, saída de K⁺."],["O influxo de Na⁺ pode tornar o interior do neurônio menos negativo.",1,"A entrada de cátions Na⁺ favorece a despolarização."]]},{"t":"Olhos simples das lagartas","src":"Gallo et al. (2002), p. 161–162","s":"Ao examinar uma lagarta de Lepidoptera, o estudante observa estruturas visuais laterais. Julgue:","o":[["Larvas de lepidópteros podem apresentar olhos simples laterais.",1,"O Gallo descreve ocelos laterais em lagartas."],["Lagartas possuem necessariamente os mesmos olhos compostos dos adultos, formados por muitos omatídios.",0,"Os olhos larvais laterais não equivalem aos olhos compostos do adulto."],["Os olhos simples laterais das lagartas também podem ser chamados de estematas (stemmata).",1,"Stemmata é um termo usado para olhos simples larvais."],["Ocelos laterais nunca ocorrem em estágios larvais dos insetos.",0,"O livro cita explicitamente formas imaturas que apresentam ocelos laterais."],["Cada ocelo lateral é, por definição, um conjunto de milhares de omatídios.",0,"Ocelos simples diferem dos olhos compostos organizados em omatídios."]]},{"t":"Audição em esperanças e gafanhotos","src":"Gallo et al. (2002), p. 162–163","s":"Compare os locais dos órgãos auditivos em dois grupos de Orthoptera. Julgue:","o":[["Nas esperanças da família Tettigoniidae, os tímpanos podem localizar-se nas tíbias das pernas anteriores.",1,"Essa localização é descrita para tetigonídeos."],["Em gafanhotos da família Acrididae, os tímpanos podem situar-se no primeiro segmento abdominal.",1,"O Gallo descreve essa localização nos acridídeos."],["Nos tetigonídeos, o órgão timpânico situa-se exclusivamente no último segmento abdominal.",0,"Os órgãos timpânicos típicos dos tetigonídeos ficam nas tíbias anteriores."],["A vibração de uma membrana timpânica pode fornecer informação sensorial sobre sons.",1,"A vibração da membrana é percebida por mecanorreceptores associados."],["A localização dos tímpanos é sempre a mesma em todas as famílias de ortópteros.",0,"Acridídeos e tetigonídeos ilustram posições diferentes."]]},{"t":"Órgão de Johnston","src":"Gallo et al. (2002), p. 162–163","s":"Sobre o órgão de Johnston, relacionado à percepção mecânica, julgue:","o":[["Ele está associado ao pedicelo, o segundo segmento da antena.",1,"O órgão de Johnston está localizado no pedicelo antenal."],["Movimentos e vibrações da antena podem estimular esse órgão sensorial.",1,"Trata-se de estrutura mecanossensível que detecta movimentos antenais."],["Trata-se de uma estrutura exclusiva da parede do intestino posterior.",0,"Sua localização é antenal, não intestinal."],["O pedicelo é o último segmento do abdome e não faz parte da antena.",0,"O pedicelo é o segundo segmento da antena."],["Sua principal função é produzir ecdisteroides e desencadear a ecdise.",0,"O órgão de Johnston é sensorial, não uma glândula protorácica."]]},{"t":"Diversidade dos órgãos auditivos","src":"Gallo et al. (2002), p. 162–163","s":"Um pesquisador compara a audição em diferentes grupos de insetos. Julgue:","o":[["Órgãos timpânicos podem aparecer em diferentes regiões do corpo, dependendo do grupo.",1,"O Gallo descreve órgãos timpânicos com localização variável."],["Todos os insetos apresentam obrigatoriamente um órgão timpânico no primeiro segmento abdominal.",0,"Nem todos possuem tímpanos, e a localização varia entre grupos."],["Gafanhotos acridídeos e esperanças tetigonídeas exemplificam diferentes posições de órgãos timpânicos.",1,"Acridídeos têm tímpanos abdominais; tetigonídeos, nas tíbias anteriores."],["As vibrações sonoras são percebidas exclusivamente por órgãos localizados dentro do intestino.",0,"A audição envolve mecanorreceptores especializados, não o intestino."],["Além de órgãos timpânicos, certas estruturas antenais podem detectar vibrações.",1,"O órgão de Johnston detecta movimentos antenais associados a vibrações."]]},{"t":"Respostas positivas e negativas","src":"Gallo et al. (2002), p. 200–204","s":"Considere um inseto que percebe substâncias atrativas ou repelentes no ambiente. Julgue:","o":[["O deslocamento em direção à fonte de um estímulo pode ser considerado resposta positiva.",1,"Na terminologia usada pelo Gallo, a aproximação caracteriza resposta positiva."],["Um deslocamento de afastamento da fonte de um estímulo pode representar resposta negativa.",1,"O afastamento caracteriza reação negativa àquele estímulo."],["Uma resposta positiva significa necessariamente fuga para longe da fonte do estímulo.",0,"Uma resposta positiva está associada à aproximação."],["Todo composto químico atrativo provoca necessariamente afastamento do inseto.",0,"Compostos atrativos favorecem a aproximação, e não o afastamento obrigatório."],["Uma resposta positiva é definida como imobilidade, sem orientação relacionada ao estímulo.",0,"Nas respostas de orientação discutidas, a aproximação é o aspecto característico."]]},{"t":"Fototropismo positivo e negativo","src":"Gallo et al. (2002), p. 202–203","s":"Uma mesma espécie pode apresentar respostas diferentes à luz em situações distintas. Julgue:","o":[["Fototropismo negativo pode corresponder ao afastamento da fonte luminosa.",1,"A resposta negativa à luz é de afastamento."],["Uma aproximação orientada à luz é uma resposta positiva a esse estímulo.",1,"A aproximação à fonte caracteriza resposta positiva."],["Fototropismo negativo designa obrigatoriamente a atração pela fonte luminosa.",0,"A atração corresponde à resposta positiva."],["Todos os insetos, em qualquer fase do desenvolvimento, apresentam exatamente a mesma reação à luz.",0,"O Gallo descreve variação de resposta conforme grupo e fase de desenvolvimento."],["A luz pode influenciar a orientação e o deslocamento dos insetos.",1,"O fototropismo descreve justamente essas reações à luz."]]}],L="ABCDE",key="ento-p2-10-reforco-erros-v1";
+const empty=()=>Array(5).fill("");
+let data=Q.map(empty),page=0,finished=false;
+try{const r=JSON.parse(localStorage.getItem(key));if(r&&Array.isArray(r.data)&&r.data.length===10){data=r.data.map(a=>Array.isArray(a)&&a.length===5?a:empty());page=Number.isInteger(r.page)&&r.page>=0&&r.page<10?r.page:0;finished=!!r.finished}}catch(e){}
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem(key,JSON.stringify({data,page,finished}))}catch(e){}};
+const answered=()=>data.flat().filter(v=>v==="V"||v==="F").length;
+const complete=()=>data.filter(a=>a.every(v=>v==="V"||v==="F")).length;
+const correct=()=>Q.reduce((n,q,i)=>n+q.o.reduce((sum,op,j)=>sum+(data[i][j]?(data[i][j]===(op[1]?"V":"F")?1:0):0),0),0);
+function goto(n){page=Math.min(9,Math.max(0,n));save();render();window.scrollTo(0,0)}
+function el(tag,cls,t){const e=document.createElement(tag);if(cls)e.className=cls;if(t!==undefined)e.textContent=t;return e}
+function render(){
+$("quiz").hidden=finished;$("results").hidden=!finished;
+if(finished){renderResults();return}
+$("meta").textContent="Questão "+(page+1)+" de 10 · "+Q[page].t+" · "+Q[page].src;
+$("question").textContent=Q[page].s;
+$("progress").textContent=answered()+" de 50 afirmações julgadas · "+complete()+" de 10 questões completas";
+$("fill").style.width=(2*answered())+"%";
+const nav=$("navigation");nav.replaceChildren();
+Q.forEach((q,i)=>{let b=el("button",(data[i].every(v=>!!v)?"complete":""),String(i+1));b.type="button";b.setAttribute("aria-current",i===page?"true":"false");b.onclick=()=>goto(i);nav.append(b)});
+let place=$("statements");place.replaceChildren();
+Q[page].o.forEach((o,j)=>{
+const fs=el("fieldset"),legend=el("legend","",L[j]+") "+o[0]);fs.append(legend);
+const choices=el("div","choices");
+[["V","Verdadeiro"],["F","Falso"]].forEach(([v,lab])=>{
+let label=el("label","choice"),input=el("input");input.type="radio";input.name="q"+page+"a"+j;input.checked=data[page][j]===v;input.onchange=()=>{data[page][j]=v;save();render()};label.append(input,el("span","",lab));choices.append(label);
+});
+fs.append(choices);place.append(fs);
+});
+$("prev").disabled=page===0;$("next").disabled=page===9;
+$("status").textContent="Pode deixar afirmações sem resposta. Elas serão contadas como não respondidas.";
+}
+function exportResults(){
+const out=["SIMULADO P2 — SISTEMA NERVOSO, SENSORIAL E COMPORTAMENTO; 10 QUESTÕES, 50 ALTERNATIVAS V/F","Fontes: Entomologia – p2_estudo completo.pdf, p. 37–39; Gallo et al. (2002), p. 161–163 e 200–204.","Corrija conforme as anotações e Gallo apenas complementarmente. Avalie cada afirmação; não penalize grafia. Total de "+answered()+" afirmações julgadas de 50.",""];
+Q.forEach((q,i)=>{out.push("QUESTÃO "+(i+1)+" — "+q.t+" | "+q.src,q.s);q.o.forEach((o,j)=>out.push(L[j]+") "+o[0]+"\nResposta: "+(data[i][j]||"NÃO RESPONDIDA")));out.push("")});
+return out.join("\n");
+}
+function renderResults(){
+const n=answered(),c=correct();
+$("score").textContent=c+" acertos em "+n+" respondidas";
+$("metrics").textContent=(n?((100*c/n).toFixed(1).replace(".",",")+"% de acerto nas julgadas"):"Sem afirmações julgadas")+" · "+(2*c)+"% do total de 50 afirmações · "+complete()+"/10 questões completas · "+(10-complete())+" incompletas.";
+const root=$("resultList");root.replaceChildren();
+Q.forEach((q,i)=>{
+const card=el("div","result-card");card.append(el("h2","","Questão "+(i+1)+" — "+q.t),el("p","",q.s));
+q.o.forEach((o,j)=>{
+let resp=data[i][j],truth=o[1]?"V":"F",feedback=el("p","feedback",L[j]+") "+(resp?"Sua resposta: "+resp+" · ":"Não respondeu · ")+(resp===truth?"Acertou":"Correto: "+truth)+". "+o[2]);card.append(feedback)
+});root.append(card);
+});
+}
+$("prev").onclick=()=>goto(page-1);
+$("next").onclick=()=>goto(page+1);
+$("finish").onclick=()=>{
+const n=answered();
+if(!window.confirm("Finalizar e revelar o gabarito? "+(50-n)+" afirmações ainda estão sem resposta."))return;
+finished=true;save();render();window.scrollTo(0,0)
+};
+$("review").onclick=()=>{finished=false;save();render();window.scrollTo(0,0)};
+$("copy").onclick=async()=>{const value=exportResults();try{await navigator.clipboard.writeText(value);$("copystatus").textContent="Respostas copiadas. Cole na conversa do ChatGPT."}catch(e){const ta=el("textarea");ta.value=value;$("copystatus").after(ta);ta.focus();ta.select();$("copystatus").textContent="Copie o texto selecionado e cole no ChatGPT."}};
+$("reset").onclick=()=>{if(!window.confirm("Apagar todas as respostas e refazer o simulado?"))return;data=Q.map(empty);page=0;finished=false;save();render();window.scrollTo(0,0)};
+render();
+})();
+</script></body></html>
