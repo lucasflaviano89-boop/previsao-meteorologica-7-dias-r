@@ -79,10 +79,8 @@ $("status").textContent="Pode deixar afirmações sem resposta. Elas serão cont
 }
 function exportResults(){
 const out=["SIMULADO P2 — 20 QUESTÕES; CINCO ALTERNATIVAS V/F POR QUESTÃO","Fonte principal: Entomologia – p2_estudo completo.pdf, páginas 1–29 e 42–49.","Corrija conforme as anotações e Gallo apenas complementarmente. Avalie cada afirmação; não penalize grafia. Total de "+answered()+" afirmações julgadas de 100.",""];
-Q.forEach((q,i)=>{out.push("QUESTÃO "+(i+1)+" — "+q.t,q.s);q.o.forEach((o,j)=>out.push(L[j]+") "+o[0]+"
-Resposta: "+(data[i][j]||"NÃO RESPONDIDA")));out.push("")});
-return out.join("
-");
+Q.forEach((q,i)=>{out.push("QUESTÃO "+(i+1)+" — "+q.t,q.s);q.o.forEach((o,j)=>out.push(L[j]+") "+o[0]+"\nResposta: "+(data[i][j]||"NÃO RESPONDIDA")));out.push("")});
+return out.join("\n");
 }
 function renderResults(){
 const n=answered(),c=correct();
