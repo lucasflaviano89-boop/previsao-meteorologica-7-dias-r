@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#183a50">
+<title>Entomologia P2 — Sistema Glandular e Nervoso</title>
+<style>
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color-scheme:light;--ink:#152b3d;--muted:#536a77;--line:#d9e1e6;--main:#17644f;--green:#dff3ea;--bg:#f1f5f7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+header{background:#183a50;color:white;padding:24px 18px 45px}header small{letter-spacing:.1em;text-transform:uppercase;color:#bde7dd;font-weight:750;font-size:11px}header h1{margin:8px 0 6px;font-size:clamp(21px,5vw,30px);line-height:1.2}header p{margin:0;color:#dbe6eb;font-size:13px}
+main{max-width:730px;margin:-22px auto 30px;padding:0 10px}.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:0 3px 18px #1233440c}
+.notice{background:#f1f6f4;border:1px solid #d8e9df;padding:10px 11px;border-radius:10px;font-size:12.5px}
+.progress{display:flex;justify-content:space-between;gap:10px;margin-top:18px;font-size:13px;font-weight:700}.small{font-size:12px;color:var(--muted)}.bar{height:7px;border-radius:50px;background:#e6edec;margin:8px 0 12px;overflow:hidden}.bar div{height:100%;width:0;background:#258b70;transition:width .2s}
+.nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:14px 0 18px}.nav button{min-height:37px;border:1px solid var(--line);background:#fff;border-radius:8px;font-weight:700;color:var(--ink)}.nav button.current{background:#183a50;color:#fff}.nav button.done:not(.current){background:var(--green);color:#135b45}
+.tag{display:inline-block;background:#eaf0f4;color:#244b60;padding:3px 9px;border-radius:50px;font-size:11px;font-weight:750;margin:0 0 8px}
+h2{font-size:19px;line-height:1.37;margin:3px 0 16px}
+.alt{border:1px solid var(--line);border-radius:11px;padding:11px;margin:9px 0;background:white}.alt.chosen{border-color:#23856b;background:#f3fbf7}
+.mark{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.mark input{width:20px;height:20px;flex:0 0 auto;margin:2px 0 0;accent-color:var(--main)}.mark span{flex:1}
+.under{margin:10px 0 0 30px}.noteToggle{font-size:12px;font-weight:700;padding:5px 0;border:0;background:none;color:#17644f;text-align:left}.reveal[hidden]{display:none}
+.judgement{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 8px;font-size:12px}.judgement button{border-radius:6px;border:1px solid var(--line);padding:7px 10px;background:white;min-height:36px;font-weight:650}.judgement button.active{background:#183a50;color:white}
+textarea{width:100%;border:1px solid #c9d7dc;border-radius:8px;min-height:80px;padding:10px;font:inherit;font-size:13px;resize:vertical}textarea:focus{outline:2px solid #78ac9e;border-color:#17644f}
+.actions{display:flex;gap:7px;margin:18px 0 6px}.actions button{flex:1}.button{font:inherit;font-size:13px;font-weight:700;border:1px solid #bdcdd4;background:white;color:var(--ink);padding:11px 8px;min-height:46px;border-radius:9px;cursor:pointer}.button.primary{background:var(--main);color:white;border-color:var(--main)}.button:disabled{opacity:.4;cursor:not-allowed}.wide{width:100%;margin-top:11px}
+[hidden]{display:none!important}#export{min-height:190px}#msg{font-weight:650;color:#14664d;font-size:12px}
+footer{font-size:11px;text-align:center;color:#5a6f79;margin-top:12px}
+</style></head>
+<body><header><small>UFES · Entomologia Básica · P2</small><h1>Sistema glandular, regulação hormonal e nervoso</h1><p>12 questões · Estilo da prova do professor · Versão para celular</p></header>
+<main><div class="panel"><div id="quiz">
+<div class="notice"><strong>Como responder:</strong> selecione todas as afirmações corretas entre A, B e C. Marque <strong>D</strong> quando as três forem verdadeiras ou <strong>E</strong> quando todas forem falsas. Justifique A, B e C, inclusive quando falsas. Uma alternativa incorreta marcada zera a questão no critério do professor.</div>
+<div class="progress"><span id="counter">Questão 1 de 12</span><span id="done">0 respondidas</span></div><div class="bar"><div id="fill"></div></div><div class="nav" id="nav"></div><span id="topic" class="tag"></span><h2 id="stem"></h2><div id="choices"></div>
+<div class="actions"><button class="button" id="prev">Anterior</button><button class="button" id="clear">Limpar</button><button class="button primary" id="next">Próxima</button></div>
+<button class="button primary wide" id="finish">Finalizar prova</button><p class="small" style="text-align:center">É permitido deixar questões sem marcação. O gabarito não será apresentado antes do envio.</p></div>
+<div id="complete" hidden><h2>Prova concluída</h2><p id="summary"></p><p>Suas respostas estão organizadas abaixo. Copie e cole no ChatGPT para receber a correção nos dois critérios.</p>
+<button class="button primary wide" id="copy">Copiar respostas</button><button class="button wide" id="share">Compartilhar respostas</button>
+<a class="button wide" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none">Abrir ChatGPT</a>
+<textarea id="export" readonly aria-label="Respostas para enviar ao ChatGPT"></textarea><p id="msg"></p><button class="button wide" id="review">Voltar e revisar respostas</button>
+</div></div><footer>Fonte principal: anotações de Entomologia P2, páginas 30–41. O gabarito é reservado para a correção.</footer></main>
+<script>
+(function(){
+"use strict";
+const Q = [{"system":"Sistema glandular","stem":"Sobre a natureza das glândulas e a liberação de suas secreções, é correto afirmar que:","a":["Glândulas exócrinas podem liberar suas secreções por ductos para superfícies do corpo ou cavidades.","Os hormônios produzidos por glândulas endócrinas são obrigatoriamente liberados por ductos diretamente para o exterior.","Feromônios liberados por glândulas exócrinas podem participar da comunicação química entre insetos."]},{"system":"Regulação hormonal","stem":"Considerando as estruturas envolvidas no controle neuroendócrino da ecdise, é correto afirmar que:","a":["Células neurossecretoras do cérebro produzem o hormônio protoracicotrópico (PTTH).","Os corpos cardíacos podem armazenar e liberar neuro-hormônios, incluindo o PTTH.","Os corpos cardíacos, e não os corpos alados, são os principais produtores do hormônio juvenil."]},{"system":"Regulação hormonal","stem":"Na metamorfose de insetos holometábolos, considerando o período crítico das mudas, é correto afirmar que:","a":["Concentrações elevadas de hormônio juvenil favorecem a manutenção das características larvais.","Concentrações reduzidas de hormônio juvenil podem permitir a transição de larva para pupa.","A ausência de hormônio juvenil no período crítico favorece a diferenciação da pupa em adulto."]},{"system":"Regulação hormonal","stem":"Em relação às funções dos hormônios envolvidos na ecdise, é correto afirmar que:","a":["O bursicônio é o hormônio produzido pelas glândulas protorácicas que inicia a síntese da nova cutícula.","O hormônio da eclosão é responsável principalmente pelo escurecimento e endurecimento da nova cutícula.","O hormônio protoracicotrópico é produzido pelos corpos alados e corresponde ao hormônio juvenil."]},{"system":"Regulação hormonal","stem":"Considerando as funções de diferentes produtos hormonais, é correto afirmar que:","a":["As glândulas protorácicas são responsáveis pela produção do hormônio juvenil, que conserva a fase larval.","Os ecdisteroides, produzidos pelas glândulas protorácicas, promovem processos envolvidos na muda.","O hormônio da eclosão participa da coordenação comportamental necessária à eliminação da cutícula antiga."]},{"system":"Regulação hormonal","stem":"Considerando a relação entre ecdisteroides e hormônio juvenil, é correto afirmar que:","a":["Uma concentração elevada de hormônio juvenil é necessária para que a pupa se transforme em adulto.","O hormônio juvenil influencia o tipo de desenvolvimento resultante de uma muda induzida por ecdisteroides.","Sem hormônio juvenil, os ecdisteroides deixam de promover a muda em qualquer estágio do inseto."]},{"system":"Sistema nervoso","stem":"A respeito da organização do sistema nervoso dos insetos, é correto afirmar que:","a":["O gânglio subesofágico está relacionado ao controle dos movimentos das peças bucais.","Os gânglios torácicos coordenam exclusivamente os movimentos dos segmentos abdominais.","O cordão nervoso ventral permite a comunicação entre diferentes gânglios do corpo."]},{"system":"Sistema nervoso","stem":"Sobre as alterações do potencial elétrico da membrana de um neurônio, é correto afirmar que:","a":["A entrada de Na⁺ é um evento importante na fase de despolarização.","A saída de K⁺ participa da repolarização da membrana.","A fase de despolarização ocorre principalmente pela saída de K⁺, sem contribuição relevante da entrada de Na⁺."]},{"system":"Sistema nervoso","stem":"Em relação à transmissão química dos impulsos nervosos, é correto afirmar que:","a":["A acetilcolina pode atuar como neurotransmissor excitatório no sistema nervoso dos insetos.","A acetilcolinesterase participa da degradação da acetilcolina, contribuindo para encerrar sua ação.","Na sinapse química, neurotransmissores podem ser liberados na fenda sináptica e atuar em receptores da célula seguinte."]},{"system":"Sistema nervoso","stem":"Sobre a integração e a transmissão de sinais nervosos, é correto afirmar que:","a":["O cordão nervoso ventral elimina a necessidade de gânglios nos segmentos torácicos e abdominais.","O potencial de repouso só existe quando não há diferença elétrica entre os dois lados da membrana neuronal.","Os neurotransmissores liberados nas sinapses químicas sempre estimulam a célula seguinte, nunca a inibem."]},{"system":"Neurotoxicologia","stem":"Considerando a ação dos inseticidas sobre os canais de sódio neuronais, é correto afirmar que:","a":["Piretroides bloqueiam os canais de Na⁺ de modo a impedir a propagação normal do impulso, tal como as oxadiazinas.","As oxadiazinas podem bloquear canais de Na⁺, comprometendo a condução dos impulsos.","Os piretroides podem prolongar a abertura dos canais de Na⁺ e provocar hiperexcitabilidade."]},{"system":"Neurotoxicologia","stem":"Em relação à acetilcolinesterase e aos inseticidas que interferem na transmissão sináptica, é correto afirmar que:","a":["A inibição da acetilcolinesterase pode provocar acúmulo de acetilcolina e estimulação excessiva dos receptores.","Quando a acetilcolinesterase é inibida, a degradação da acetilcolina fica mais rápida, encerrando antecipadamente o sinal.","Organofosforados produzem inibição mais persistente da acetilcolinesterase, enquanto os carbamatos apresentam inibição reversível."]}];
+const LETTERS=["A","B","C","D","E"];
+const storageKey="ento-p2-glanerv-2026-v1";
+const empty=()=>({marks:[],judges:["","",""],notes:["","","","",""],opened:[false,false,false,false,false]});
+let data=Q.map(empty),current=0;
+try{let raw=JSON.parse(localStorage.getItem(storageKey));if(Array.isArray(raw)&&raw.length===Q.length)data=raw.map((r)=>({...empty(),...r,opened:Array(5).fill(false)}));}catch(e){}
+const by=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(data))}catch(e){}};
+const el=(name,cls,text)=>{const d=document.createElement(name);if(cls)d.className=cls;if(text!==undefined)d.textContent=text;return d};
+const count=()=>data.filter(x=>x.marks.length>0).length;
+function updateMark(letter,checked){
+let a=data[current];
+if(letter==="D"||letter==="E"){a.marks=checked?[letter]:[]}
+else{let s=new Set(a.marks.filter(x=>x!=="D"&&x!=="E"));checked?s.add(letter):s.delete(letter);a.marks=Array.from(s).sort();}
+save();render();
+}
+function goto(n){current=Math.max(0,Math.min(Q.length-1,n));render();window.scrollTo({top:0,behavior:"instant"});}
+function render(){
+let q=Q[current],a=data[current];
+by("counter").textContent="Questão "+(current+1)+" de "+Q.length;
+by("done").textContent=count()+" respondida(s)";
+by("fill").style.width=(100*count()/Q.length)+"%";
+by("stem").textContent=q.stem;by("topic").textContent=q.system;
+const nav=by("nav");nav.replaceChildren();
+Q.forEach((_,i)=>{const b=el("button",(i===current?"current":(data[i].marks.length?"done":"")),String(i+1));b.type="button";b.onclick=()=>goto(i);nav.appendChild(b)});
+const holder=by("choices");holder.replaceChildren();
+const opts=[...q.a,"Todas as afirmações anteriores.","Nenhuma das afirmações anteriores."];
+opts.forEach((txt,i)=>{
+let letter=LETTERS[i],box=el("div","alt"+(a.marks.includes(letter)?" chosen":""));
+let label=el("label","mark"),ch=el("input"),sp=el("span","",letter+") "+txt);
+ch.type="checkbox";ch.checked=a.marks.includes(letter);ch.onchange=()=>updateMark(letter,ch.checked);
+label.append(ch,sp);box.append(label);
+let under=el("div","under"),tog=el("button","noteToggle",a.opened[i]?"Ocultar justificativa":"Justificar esta alternativa");
+tog.type="button";let reveal=el("div","reveal");
+tog.onclick=()=>{a.opened[i]=!a.opened[i];render()};
+if(!a.opened[i])reveal.hidden=true;
+if(i<3){
+let judge=el("div","judgement"),name=el("span","","Seu julgamento:");
+judge.append(name);
+[["V","Verdadeira"],["F","Falsa"]].forEach(([v,desc])=>{
+const b=el("button",a.judges[i]===v?"active":"",desc);
+b.type="button";b.onclick=()=>{a.judges[i]=a.judges[i]===v?"":v;save();render()};judge.append(b);
+});reveal.append(judge);
+}
+let ta=el("textarea");ta.value=a.notes[i]||"";ta.placeholder=i<3?"Explique por que é verdadeira ou falsa...":"Justificativa adicional (opcional)...";
+ta.oninput=()=>{a.notes[i]=ta.value;save()};
+reveal.append(ta);under.append(tog,reveal);box.append(under);holder.append(box);
+});
+by("prev").disabled=current===0;by("next").disabled=current===Q.length-1;
+}
+function exportText(){
+let out=["SIMULADO P2 — SISTEMA GLANDULAR, REGULAÇÃO HORMONAL E SISTEMA NERVOSO",
+"Fonte principal: Entomologia P2 (anotações), páginas 30–41.","Respondidas: "+count()+"; ignoradas: "+(Q.length-count())+".",
+"Corrija no padrão do professor: qualquer alternativa falsa assinalada zera a questão; avalie também justificativas A/B/C. D = todas A/B/C verdadeiras; E = todas falsas. Além disso, calcule nota de conhecimento pelos julgamentos e justificativas, inclusive quando a marcação final for errada. Não penalize grafia informal. Apresente média das respondidas e aproveitamento sobre 12. Revelar gabarito somente agora.",""];
+Q.forEach((q,i)=>{
+let a=data[i],opts=[...q.a,"Todas as anteriores.","Nenhuma das anteriores."];
+out.push("QUESTÃO "+(i+1)+" — "+q.system,q.stem,...opts.map((s,j)=>LETTERS[j]+") "+s),
+"MARCADAS: "+(a.marks.length?a.marks.join(", "):"IGNORADA"),
+...LETTERS.map((l,j)=>l+": "+(j<3?"Julgamento "+(a.judges[j]==="V"?"verdadeiro":a.judges[j]==="F"?"falso":"não informado")+"; ":"")+"Justificativa: "+(a.notes[j]?.trim()||"(em branco)")),"");
+});return out.join("\n");
+}
+by("prev").onclick=()=>goto(current-1);
+by("next").onclick=()=>goto(current+1);
+by("clear").onclick=()=>{if(confirm("Limpar todas as respostas desta questão?")){data[current]=empty();save();render()}};
+by("finish").onclick=()=>{by("quiz").hidden=true;by("complete").hidden=false;by("summary").textContent=count()+" questões com alternativa marcada; "+(Q.length-count())+" ignoradas.";by("export").value=exportText();window.scrollTo({top:0,behavior:"instant"})};
+by("review").onclick=()=>{by("quiz").hidden=false;by("complete").hidden=true;render()};
+by("copy").onclick=async()=>{let t=exportText();try{await navigator.clipboard.writeText(t);by("msg").textContent="Respostas copiadas. Cole na conversa do ChatGPT."}catch(e){by("export").focus();by("export").select();by("msg").textContent="Copie o texto selecionado e cole no ChatGPT."}};
+by("share").onclick=async()=>{let t=exportText();if(navigator.share){try{await navigator.share({title:"Simulado P2 — Entomologia",text:t})}catch(e){}}else{by("msg").textContent="Use o botão Copiar respostas para enviar ao ChatGPT."}};
+render();
+})();
+</script></body></html>
